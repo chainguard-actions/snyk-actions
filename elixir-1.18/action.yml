@@ -17,7 +17,7 @@ inputs:
     default: false
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:elixir-1.18@sha256:5fa0fc28aacff98d52a40295bfe289fdf040d3d7b04d984fcf7a3ded563cad4c"
+  image: "docker://snyk/snyk:elixir-1.18@sha256:0bba1bc2e0c437370c135c9602165c88cf5402139f7c636921601da09ad7622f"
   env:
     FORCE_COLOR: 2
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS

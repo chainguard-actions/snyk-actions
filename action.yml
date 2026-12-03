@@ -17,7 +17,7 @@ inputs:
     default: false
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:node@sha256:99c7a73c210893d3b73845e63c5827d242635bd6b5041fd1867531a785c2c6d3"
+  image: "docker://snyk/snyk:node@sha256:9c8243fcc6212b90a5caa05b0c01b94b1f10e8fbd76fcea0d96416cba49f0ca1"
   env:
     FORCE_COLOR: 2
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS

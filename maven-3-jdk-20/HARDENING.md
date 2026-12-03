@@ -4,31 +4,55 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
 **Harden Agent Version:** `2`
 
-Action **snyk--actions--maven-3-jdk-20/v1.0.0** was hardened automatically. 1 finding(s) were identified and resolved across 1 iteration(s).
+Action **snyk--actions--maven-3-jdk-20/v1.0.0** was hardened automatically. 2 finding(s) were identified and resolved across 1 iteration(s).
 
 ## Findings Fixed
 
 ### unpinned-uses (severity: high)
 
-The composite step uses a Docker image by a mutable tag instead of a sha256 digest: `uses: docker://snyk/snyk:maven-3-jdk-20`. Whoever controls that tag can change the image it points to, which is a supply-chain risk. Fix: pin it to a digest, e.g. docker://snyk/snyk@sha256:<digest> # maven-3-jdk-20.
+The composite step 'Run Snyk scan' uses a Docker image by a mutable tag instead of a SHA digest: `uses: docker://snyk/snyk:maven-3-jdk-20`. Whoever controls that tag can change the image, so this is a supply-chain risk. Pin it to a digest, e.g. `docker://snyk/snyk@sha256:<digest> # maven-3-jdk-20`.
 
 Locations:
 
 - `action.yml:26`
 
+### prior-fix (severity: high)
+
+Carried forward from this version's previous harden, which fixed it; fix it again unless the code no longer has the problem. The previous harden changed action.yml without recording a finding for it, and this analysis reported nothing there. Re-apply its security changes unless the code no longer needs them. The previous patch:
+```diff
+diff --git a/maven-3-jdk-20/action.yml b/maven-3-jdk-20/action.yml
+index fa05f4a..d7d3c53 100644
+--- a/maven-3-jdk-20/action.yml
++++ b/maven-3-jdk-20/action.yml
+@@ -23,7 +23,7 @@ runs:
+       run: echo "::warning title=Deprecated Action::The action maven-3-jdk-20 is deprecated. Please visit Snyk actions at https://github.com/snyk/actions for a newer version."
+ 
+     - name: Run Snyk scan
+-      uses: docker://snyk/snyk:maven-3-jdk-20
++      uses: docker://snyk/snyk:maven-3-jdk-20@sha256:9a89d55cc45dedbef8aaf95b79f6e6da8815a73c5f9286f670d7acd1ea4bdf8b
+       env:
+         FORCE_COLOR: 2
+         SNYK_INTEGRATION_NAME: GITHUB_ACTIONS
+
+```
+
+Locations:
+
+- `action.yml`
+
 ## Iteration Notes
 
 ### Iteration 1
 
-**Fixes applied:** unpinned-uses
+**Fixes applied:** unpinned-uses, prior-fix
 
 **Notes:**
 
-Pinned docker://snyk/snyk:maven-3-jdk-20 to @sha256:9a89d55cc45dedbef8aaf95b79f6e6da8815a73c5f9286f670d7acd1ea4bdf8b. The docker:// scheme and the tag stay inline. The args line is unchanged: it is passed to the container as an argument list and no shell runs it.
+Pinned docker://snyk/snyk:maven-3-jdk-20 to its looked-up digest sha256:9a89d55c… with the tag kept inline, the same as the previous harden. The docker args are unchanged: the runner passes them as argv, so they can't be used for injection.
 

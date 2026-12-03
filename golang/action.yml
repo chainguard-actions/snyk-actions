@@ -17,7 +17,7 @@ inputs:
     default: false
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:golang@sha256:461d3729f04775a43b524bb69177d3f3f1722a910f444842409aff20aa558746"
+  image: "docker://snyk/snyk:golang@sha256:f9c9f9da2a4d6c853f2aa2d44d8a8b1eab8069756778f487b3fb3d8c08af68d6"
   env:
     FORCE_COLOR: 2
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS

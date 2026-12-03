@@ -17,7 +17,7 @@ inputs:
     default: false
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:maven-3-jdk-11@sha256:829f129c8dfc208ee82ad3aeb6e55f780909317c25c8a515351c81459e399b94"
+  image: "docker://snyk/snyk:maven-3-jdk-11@sha256:4ff858642f4a31f5c674bc099250b8e0b75c50fca0f8895cdd58b186be971677"
   env:
     FORCE_COLOR: 2
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS

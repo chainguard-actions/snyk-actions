@@ -17,7 +17,7 @@ inputs:
     default: false
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:sbt1.10.0-scala3.4.2@sha256:627230d43bf033532912b1c99e43ccc9737b80a0d58eada5cfac7677ecf5ee37"
+  image: "docker://snyk/snyk:sbt1.10.0-scala3.4.2@sha256:082a14a2319700cf58072ec9077be27997101821aa9b6b4e883031b786ea61b8"
   env:
     FORCE_COLOR: 2
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS

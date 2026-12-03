@@ -20,7 +20,7 @@ inputs:
     default: true
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:docker@sha256:d6595337edef7ce37eded247b8bb47ebb60681fd802c49e64c1b80b3a6963187"
+  image: "docker://snyk/snyk:docker@sha256:5a8822b984e4d1d99a95d50a453c5f30a816131cc8c31e11c2a573a18c0c5689"
   env:
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS
     SNYK_INTEGRATION_VERSION: docker

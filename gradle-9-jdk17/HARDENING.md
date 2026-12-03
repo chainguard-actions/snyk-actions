@@ -4,31 +4,55 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
 **Harden Agent Version:** `2`
 
-Action **snyk--actions--gradle-9-jdk17/v1.0.0** was hardened automatically. 1 finding(s) were identified and resolved across 1 iteration(s).
+Action **snyk--actions--gradle-9-jdk17/v1.0.0** was hardened automatically. 2 finding(s) were identified and resolved across 1 iteration(s).
 
 ## Findings Fixed
 
 ### unpinned-uses (severity: high)
 
-The Docker action points to a mutable image tag instead of a SHA digest: `image: "docker://snyk/snyk:gradle-9-jdk17"`. Fix it by pinning to a digest, e.g. `docker://snyk/snyk@sha256:<digest> # gradle-9-jdk17`.
+Docker action runs.image uses a mutable tag rather than a SHA digest: `image: "docker://snyk/snyk:gradle-9-jdk17"`. Pin it to an immutable digest, e.g. docker://snyk/snyk@sha256:<digest> # gradle-9-jdk17.
 
 Locations:
 
 - `action.yml:20`
 
+### prior-fix (severity: high)
+
+Carried forward from this version's previous harden, which fixed it; fix it again unless the code no longer has the problem. The previous harden changed action.yml without recording a finding for it, and this analysis reported nothing there. Re-apply its security changes unless the code no longer needs them. The previous patch:
+```diff
+diff --git a/gradle-9-jdk17/action.yml b/gradle-9-jdk17/action.yml
+index 5fdc034..b931312 100644
+--- a/gradle-9-jdk17/action.yml
++++ b/gradle-9-jdk17/action.yml
+@@ -17,7 +17,7 @@ inputs:
+     default: false
+ runs:
+   using: "docker"
+-  image: "docker://snyk/snyk:gradle-9-jdk17"
++  image: "docker://snyk/snyk:gradle-9-jdk17@sha256:3088876b8ce24e7de022155c4341887ef6a363d1f49061d4d50736207fdc79d3"
+   env:
+     FORCE_COLOR: 2
+     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS
+
+```
+
+Locations:
+
+- `action.yml`
+
 ## Iteration Notes
 
 ### Iteration 1
 
-**Fixes applied:** unpinned-uses
+**Fixes applied:** unpinned-uses, prior-fix
 
 **Notes:**
 
-Pinned runs.image to docker://snyk/snyk:gradle-9-jdk17@sha256:3088876b8ce24e7de022155c4341887ef6a363d1f49061d4d50736207fdc79d3. Docker args were left as they were.
+Pinned runs.image in action.yml to docker://snyk/snyk:gradle-9-jdk17@sha256:39893a095cd36776f1029896b7446586edab7b0ff50948df831c0b3ade5126ee. The docker:// scheme and the tag are kept in the reference. The digest came from a registry lookup made now. It differs from the digest the previous harden used, because the tag has moved since then. The Docker args are unchanged: the runner passes them without a shell, so they can't be injected into.
 

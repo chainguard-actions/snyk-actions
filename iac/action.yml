@@ -20,7 +20,7 @@ inputs:
     default: true
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:alpine@sha256:c957e7b47e6e86a492d7809d2b8f510710f63a14c4970a2afda9cdba686f9d6c"
+  image: "docker://snyk/snyk:alpine@sha256:3d212a8048571ef3be1a222e87b46f22a29eef28b60e5d90011d9e1ae8e737ce"
   env:
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS
     SNYK_INTEGRATION_VERSION: iac

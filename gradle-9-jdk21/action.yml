@@ -17,7 +17,7 @@ inputs:
     default: false
 runs:
   using: "docker"
-  image: "docker://snyk/snyk:gradle-9-jdk21@sha256:f3157423d40a6d84181f45d5c93e055b59f4e2d7aa987071a12eba2013bc341f"
+  image: "docker://snyk/snyk:gradle-9-jdk21@sha256:2b4ae40ad6e2c4f1598f7e7e44a8f3f2c13a2bebd89437fbb38f45299c12b8ed"
   env:
     FORCE_COLOR: 2
     SNYK_INTEGRATION_NAME: GITHUB_ACTIONS
